@@ -1,0 +1,41 @@
+spring:
+  datasource:
+    url: jdbc:postgresql://postgres:5432/course_db
+    username: course_user
+    password: course_password
+
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.PostgreSQLDialect
+
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.yaml
+    enabled: true
+
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          issuer-uri: http://keycloak:8080/realms/course-realm
+
+keycloak:
+  auth-server-url: http://keycloak:8080
+  realm: course-realm
+  resource: course-service
+  credentials:
+    secret: course-service-secret
+  bearer-only: true
+
+minio:
+  url: http://minio:9000
+  access-key: minioadmin
+  secret-key: minioadmin
+  bucket-name: course-attachments
+
+logging:
+  level:
+    com.example.courseservice: INFO
+    org.hibernate.SQL: WARN

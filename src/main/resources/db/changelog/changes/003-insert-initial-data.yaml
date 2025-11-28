@@ -1,0 +1,72 @@
+databaseChangeLog:
+  - changeSet:
+      id: 003-insert-initial-data
+      author: system
+      changes:
+        - insert:
+            tableName: courses
+            columns:
+              - column:
+                  name: title
+                  value: "Spring Boot Fundamentals"
+              - column:
+                  name: description
+                  value: "Learn Spring Boot from scratch with practical examples"
+
+        - insert:
+            tableName: courses
+            columns:
+              - column:
+                  name: title
+                  value: "Advanced Java Programming"
+              - column:
+                  name: description
+                  value: "Deep dive into Java advanced topics and best practices"
+
+        - insert:
+            tableName: chapters
+            columns:
+              - column:
+                  name: title
+                  value: "Introduction to Spring Boot"
+              - column:
+                  name: content
+                  value: "Spring Boot makes it easy to create stand-alone, production-grade Spring based Applications that you can just run."
+              - column:
+                  name: course_id
+                  value: 1
+              - column:
+                  name: order_index
+                  value: 1
+
+        - insert:
+            tableName: chapters
+            columns:
+              - column:
+                  name: title
+                  value: "Spring Boot Auto-configuration"
+              - column:
+                  name: content
+                  value: "Learn how Spring Boot auto-configures your application based on the dependencies you have added."
+              - column:
+                  name: course_id
+                  value: 1
+              - column:
+                  name: order_index
+                  value: 2
+
+        - insert:
+            tableName: chapters
+            columns:
+              - column:
+                  name: title
+                  value: "Java Memory Management"
+              - column:
+                  name: content
+                  value: "Understanding Java Memory Model and Garbage Collection mechanisms."
+              - column:
+                  name: course_id
+                  value: 2
+              - column:
+                  name: order_index
+                  value: 1

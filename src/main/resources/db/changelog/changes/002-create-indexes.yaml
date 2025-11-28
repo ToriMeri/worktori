@@ -1,0 +1,31 @@
+databaseChangeLog:
+  - changeSet:
+      id: 002-create-indexes
+      author: system
+      changes:
+        - createIndex:
+            tableName: courses
+            indexName: idx_courses_title
+            columns:
+              - column:
+                  name: title
+        - createIndex:
+            tableName: chapters
+            indexName: idx_chapters_course_id
+            columns:
+              - column:
+                  name: course_id
+        - createIndex:
+            tableName: chapters
+            indexName: idx_chapters_order_index
+            columns:
+              - column:
+                  name: order_index
+        - createIndex:
+            tableName: chapters
+            indexName: idx_chapters_title_course
+            columns:
+              - column:
+                  name: title
+              - column:
+                  name: course_id

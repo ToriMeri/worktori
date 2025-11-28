@@ -1,0 +1,67 @@
+databaseChangeLog:
+  - changeSet:
+      id: 005-create-attachments-table
+      author: system
+      changes:
+        - createTable:
+            tableName: attachments
+            columns:
+              - column:
+                  name: id
+                  type: BIGSERIAL
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: name
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: url
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: file_key
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+                    unique: true
+              - column:
+                  name: file_size
+                  type: BIGINT
+              - column:
+                  name: content_type
+                  type: VARCHAR(255)
+              - column:
+                  name: created_time
+                  type: TIMESTAMP
+                  defaultValueComputed: CURRENT_TIMESTAMP
+              - column:
+                  name: lesson_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_attachment_lesson
+                    references: lessons(id)
+                    onDelete: CASCADE
+
+        - createIndex:
+            tableName: attachments
+            indexName: idx_attachments_lesson_id
+            columns:
+              - column:
+                  name: lesson_id
+        - createIndex:
+            tableName: attachments
+            indexName: idx_attachments_file_key
+            columns:
+              - column:
+                  name: file_key
+        - createIndex:
+            tableName: attachments
+            indexName: idx_attachments_name
+            columns:
+              - column:
+                  name: name

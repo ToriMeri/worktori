@@ -1,0 +1,127 @@
+databaseChangeLog:
+  - changeSet:
+      id: 004-create-lessons-table
+      author: system
+      changes:
+        - createTable:
+            tableName: lessons
+            columns:
+              - column:
+                  name: id
+                  type: BIGSERIAL
+                  constraints:
+                    primaryKey: true
+                    nullable: false
+              - column:
+                  name: title
+                  type: VARCHAR(255)
+                  constraints:
+                    nullable: false
+              - column:
+                  name: content
+                  type: TEXT
+              - column:
+                  name: order_index
+                  type: INTEGER
+              - column:
+                  name: chapter_id
+                  type: BIGINT
+                  constraints:
+                    nullable: false
+                    foreignKeyName: fk_lesson_chapter
+                    references: chapters(id)
+                    onDelete: CASCADE
+              - column:
+                  name: created_at
+                  type: TIMESTAMP
+                  defaultValueComputed: CURRENT_TIMESTAMP
+              - column:
+                  name: updated_at
+                  type: TIMESTAMP
+                  defaultValueComputed: CURRENT_TIMESTAMP
+
+        - addUniqueConstraint:
+            tableName: lessons
+            columnNames: title, chapter_id
+            constraintName: uk_lesson_title_chapter
+
+        - createIndex:
+            tableName: lessons
+            indexName: idx_lessons_chapter_id
+            columns:
+              - column:
+                  name: chapter_id
+        - createIndex:
+            tableName: lessons
+            indexName: idx_lessons_order_index
+            columns:
+              - column:
+                  name: order_index
+
+  - changeSet:
+      id: 004-insert-lessons-data
+      author: system
+      changes:
+        - insert:
+            tableName: lessons
+            columns:
+              - column:
+                  name: title
+                  value: "What is Spring Boot?"
+              - column:
+                  name: content
+                  value: "Introduction to Spring Boot framework and its benefits."
+              - column:
+                  name: order_index
+                  value: 1
+              - column:
+                  name: chapter_id
+                  value: 1
+
+        - insert:
+            tableName: lessons
+            columns:
+              - column:
+                  name: title
+                  value: "Spring Boot Starter Dependencies"
+              - column:
+                  name: content
+                  value: "Understanding Spring Boot starter dependencies and auto-configuration."
+              - column:
+                  name: order_index
+                  value: 2
+              - column:
+                  name: chapter_id
+                  value: 1
+
+        - insert:
+            tableName: lessons
+            columns:
+              - column:
+                  name: title
+                  value: "Auto-configuration Principles"
+              - column:
+                  name: content
+                  value: "How Spring Boot auto-configuration works under the hood."
+              - column:
+                  name: order_index
+                  value: 1
+              - column:
+                  name: chapter_id
+                  value: 2
+
+        - insert:
+            tableName: lessons
+            columns:
+              - column:
+                  name: title
+                  value: "Java Heap Memory"
+              - column:
+                  name: content
+                  value: "Understanding Java Heap Memory structure and allocation."
+              - column:
+                  name: order_index
+                  value: 1
+              - column:
+                  name: chapter_id
+                  value: 3

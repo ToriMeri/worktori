@@ -1,0 +1,11 @@
+databaseChangeLog:
+  - include:
+      file: db/changelog/changes/001-initial-schema.yaml
+  - include:
+      file: db/changelog/changes/002-create-indexes.yaml
+  - include:
+      file: db/changelog/changes/003-insert-initial-data.yaml
+  - include:
+      file: db/changelog/changes/004-add-lessons-table.yaml
+  - include:
+      file: db/changelog/changes/005-add-attachments-table.yaml

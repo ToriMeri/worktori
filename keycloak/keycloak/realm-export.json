@@ -1,0 +1,124 @@
+{
+  "id": "course-realm",
+  "realm": "course-realm",
+  "enabled": true,
+  "sslRequired": "external",
+  "registrationAllowed": false,
+  "loginWithEmailAllowed": true,
+  "duplicateEmailsAllowed": false,
+  "resetPasswordAllowed": true,
+  "editUsernameAllowed": false,
+  "bruteForceProtected": false,
+  "permanentLockout": false,
+  "maxFailureWaitSeconds": 900,
+  "minimumQuickLoginWaitSeconds": 60,
+  "waitIncrementSeconds": 60,
+  "quickLoginCheckMilliSeconds": 1000,
+  "maxDeltaTimeSeconds": 43200,
+  "failureFactor": 30,
+  "roles": {
+    "realm": [
+      {
+        "name": "ROLE_ADMIN",
+        "description": "Administrator role"
+      },
+      {
+        "name": "ROLE_TEACHER",
+        "description": "Teacher role"
+      },
+      {
+        "name": "ROLE_USER",
+        "description": "User role"
+      }
+    ]
+  },
+  "groups": [],
+  "defaultRoles": [
+    "ROLE_USER"
+  ],
+  "requiredCredentials": [
+    "password"
+  ],
+  "users": [
+    {
+      "username": "admin",
+      "email": "admin@example.com",
+      "firstName": "System",
+      "lastName": "Administrator",
+      "enabled": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "admin123",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "ROLE_ADMIN"
+      ],
+      "groups": []
+    },
+    {
+      "username": "teacher1",
+      "email": "teacher1@example.com",
+      "firstName": "John",
+      "lastName": "Teacher",
+      "enabled": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "teacher123",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "ROLE_TEACHER"
+      ],
+      "groups": []
+    },
+    {
+      "username": "user1",
+      "email": "user1@example.com",
+      "firstName": "Alice",
+      "lastName": "User",
+      "enabled": true,
+      "credentials": [
+        {
+          "type": "password",
+          "value": "user123",
+          "temporary": false
+        }
+      ],
+      "realmRoles": [
+        "ROLE_USER"
+      ],
+      "groups": []
+    }
+  ],
+  "clients": [
+    {
+      "clientId": "course-service",
+      "name": "Course Service",
+      "description": "Spring Boot Course Service",
+      "enabled": true,
+      "publicClient": false,
+      "secret": "course-service-secret",
+      "redirectUris": [
+        "http://localhost:8080/*"
+      ],
+      "webOrigins": [
+        "http://localhost:8080"
+      ],
+      "protocol": "openid-connect",
+      "implicitFlowEnabled": false,
+      "standardFlowEnabled": true,
+      "directAccessGrantsEnabled": true,
+      "serviceAccountsEnabled": true,
+      "authorizationServicesEnabled": true,
+      "defaultRoles": [
+        "view-profile",
+        "manage-account"
+      ]
+    }
+  ]
+}
